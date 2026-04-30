@@ -1,8 +1,4 @@
-import {
-  cardRequiredField,
-  connectorDetails as commonConnectorDetails,
-  customerAcceptance,
-} from "./Commons";
+import { cardRequiredField } from "./Commons";
 
 const successfulNo3DSCardDetails = {
   card_number: "4111111111111111",

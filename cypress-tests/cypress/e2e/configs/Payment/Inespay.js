@@ -1,8 +1,3 @@
-import {
-  connectorDetails as commonConnectorDetails,
-  customerAcceptance,
-} from "./Commons";
-
 const sepaBankDebitDetails = {
   iban: "ES9121000418450200051332",
   account_holder_name: "Test User",
