@@ -40,7 +40,7 @@ import { connectorDetails as globepayConnectorDetails } from "./Globepay.js";
 import { connectorDetails as gocardlessConnectorDetails } from "./Gocardless.js";
 import { connectorDetails as helcimConnectorDetails } from "./Helcim.js";
 import { connectorDetails as hipayConnectorDetails } from "./Hipay.js";
-import { connectorDetails as hiperpgConnectorDetails } from "./Hyperpg.js";
+import { connectorDetails as hyperpgConnectorDetails } from "./Hyperpg.js";
 import { connectorDetails as iatapayConnectorDetails } from "./Iatapay.js";
 import { connectorDetails as inespayConnectorDetails } from "./Inespay.js";
 import { connectorDetails as itaubankConnectorDetails } from "./ItauBank.js";
@@ -118,7 +118,7 @@ const connectorDetails = {
   globepay: globepayConnectorDetails,
   gocardless: gocardlessConnectorDetails,
   helcim: helcimConnectorDetails,
-  hiperpg: hiperpgConnectorDetails,
+  hyperpg: hyperpgConnectorDetails,
   hipay: hipayConnectorDetails,
   iatapay: iatapayConnectorDetails,
   inespay: inespayConnectorDetails,
@@ -550,7 +550,7 @@ export const CONNECTOR_LISTS = {
       "worldpayvantiv",
     ],
     EXTERNAL_THREE_DS: ["stripe"],
-    BANK_DEBIT: ["novalnet"],
+    BANK_DEBIT: ["novalnet", "gocardless", "inespay"],
     PARTNER_MERCHANT_IDENTIFIER: ["adyen", "checkout"],
     GIFT_CARD: ["adyen"],
     AUTH_SERVICE_ELIGIBILITY: ["stripe", "cybersource"],

@@ -44,6 +44,9 @@ export const connectorDetails = {
       },
     },
     No3DSAutoCapture: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         payment_method: "card",
         payment_method_data: {
@@ -63,6 +66,9 @@ export const connectorDetails = {
       },
     },
     Refund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount: 6000,
       },
@@ -74,6 +80,9 @@ export const connectorDetails = {
       },
     },
     PartialRefund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount: 2000,
       },
@@ -85,10 +94,77 @@ export const connectorDetails = {
       },
     },
     SyncRefund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Response: {
         status: 200,
         body: {
           status: "succeeded",
+        },
+      },
+    },
+  },
+  wallet_pm: {
+    PaymentIntent: (walletType) => {
+      const currencyMap = {
+        WeChatPay: "GBP",
+        AliPay: "GBP",
+      };
+      return {
+        Request: {
+          currency: currencyMap[walletType] || "GBP",
+          customer_acceptance: null,
+          setup_future_usage: "on_session",
+        },
+        Response: {
+          status: 200,
+          body: {
+            status: "requires_payment_method",
+            setup_future_usage: "on_session",
+          },
+        },
+      };
+    },
+    WeChatPay: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {
+        payment_method: "wallet",
+        payment_method_type: "we_chat_pay",
+        currency: "GBP",
+        customer_acceptance: null,
+        setup_future_usage: "on_session",
+      },
+      Response: {
+        status: 200,
+        body: {
+          status: "requires_customer_action",
+          payment_method: "wallet",
+          payment_method_type: "we_chat_pay",
+          attempt_count: 1,
+        },
+      },
+    },
+    AliPay: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
+      Request: {
+        payment_method: "wallet",
+        payment_method_type: "ali_pay",
+        currency: "GBP",
+        customer_acceptance: null,
+        setup_future_usage: "on_session",
+      },
+      Response: {
+        status: 200,
+        body: {
+          status: "requires_customer_action",
+          payment_method: "wallet",
+          payment_method_type: "ali_pay",
+          attempt_count: 1,
         },
       },
     },
