@@ -40,7 +40,6 @@ import { connectorDetails as globepayConnectorDetails } from "./Globepay.js";
 import { connectorDetails as gocardlessConnectorDetails } from "./Gocardless.js";
 import { connectorDetails as helcimConnectorDetails } from "./Helcim.js";
 import { connectorDetails as hipayConnectorDetails } from "./Hipay.js";
-import { connectorDetails as hyperpgConnectorDetails } from "./Hyperpg.js";
 import { connectorDetails as iatapayConnectorDetails } from "./Iatapay.js";
 import { connectorDetails as inespayConnectorDetails } from "./Inespay.js";
 import { connectorDetails as itaubankConnectorDetails } from "./ItauBank.js";
@@ -118,7 +117,6 @@ const connectorDetails = {
   globepay: globepayConnectorDetails,
   gocardless: gocardlessConnectorDetails,
   helcim: helcimConnectorDetails,
-  hyperpg: hyperpgConnectorDetails,
   hipay: hipayConnectorDetails,
   iatapay: iatapayConnectorDetails,
   inespay: inespayConnectorDetails,
