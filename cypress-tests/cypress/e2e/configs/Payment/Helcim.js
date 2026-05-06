@@ -63,9 +63,6 @@ export const connectorDetails = {
       },
     },
     Refund: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
       Request: {
         amount: 6000,
       },
@@ -77,9 +74,6 @@ export const connectorDetails = {
       },
     },
     SyncRefund: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
       Response: {
         status: 200,
         body: {
