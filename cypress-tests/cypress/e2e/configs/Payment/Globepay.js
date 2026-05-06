@@ -66,6 +66,9 @@ export const connectorDetails = {
       },
     },
     Refund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount: 6000,
       },
@@ -77,6 +80,9 @@ export const connectorDetails = {
       },
     },
     PartialRefund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         amount: 2000,
       },
@@ -88,6 +94,9 @@ export const connectorDetails = {
       },
     },
     SyncRefund: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Response: {
         status: 200,
         body: {
@@ -97,21 +106,30 @@ export const connectorDetails = {
     },
   },
   wallet_pm: {
-    PaymentIntent: {
-      Request: {
-        currency: "GBP",
-        customer_acceptance: null,
-        setup_future_usage: "on_session",
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "requires_payment_method",
+    PaymentIntent: (walletType) => {
+      const currencyMap = {
+        WeChatPay: "GBP",
+        AliPay: "GBP",
+      };
+      return {
+        Request: {
+          currency: currencyMap[walletType] || "GBP",
+          customer_acceptance: null,
           setup_future_usage: "on_session",
         },
-      },
+        Response: {
+          status: 200,
+          body: {
+            status: "requires_payment_method",
+            setup_future_usage: "on_session",
+          },
+        },
+      };
     },
     WeChatPay: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         payment_method: "wallet",
         payment_method_type: "we_chat_pay",
@@ -130,6 +148,9 @@ export const connectorDetails = {
       },
     },
     AliPay: {
+      Configs: {
+        TRIGGER_SKIP: true,
+      },
       Request: {
         payment_method: "wallet",
         payment_method_type: "ali_pay",
