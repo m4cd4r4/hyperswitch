@@ -1915,6 +1915,11 @@ Cypress.Commands.add(
       Response: resData,
     } = data || {};
 
+    if (configs.TRIGGER_SKIP) {
+      cy.log("Skipping createPaymentIntentTest due to TRIGGER_SKIP");
+      return;
+    }
+
     if (
       !createPaymentBody ||
       typeof createPaymentBody !== "object" ||
@@ -2846,6 +2851,11 @@ Cypress.Commands.add(
       Request: reqData,
       Response: resData,
     } = data || {};
+
+    if (configs.TRIGGER_SKIP) {
+      cy.log("Skipping createConfirmPaymentTest due to TRIGGER_SKIP");
+      return;
+    }
 
     const configInfo = execConfig(validateConfig(configs));
     const merchant_connector_id = globalState.get(
