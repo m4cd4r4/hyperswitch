@@ -39,9 +39,6 @@ export const connectorDetails = {
       };
     },
     WeChatPay: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
       Request: {
         payment_method: "wallet",
         payment_method_type: "we_chat_pay",
@@ -60,9 +57,6 @@ export const connectorDetails = {
       },
     },
     AliPay: {
-      Configs: {
-        TRIGGER_SKIP: true,
-      },
       Request: {
         payment_method: "wallet",
         payment_method_type: "ali_pay",
@@ -77,36 +71,6 @@ export const connectorDetails = {
           payment_method: "wallet",
           payment_method_type: "ali_pay",
           attempt_count: 1,
-        },
-      },
-    },
-    Refund: {
-      Request: {
-        amount: 6000,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    PartialRefund: {
-      Request: {
-        amount: 2000,
-      },
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
-        },
-      },
-    },
-    SyncRefund: {
-      Response: {
-        status: 200,
-        body: {
-          status: "succeeded",
         },
       },
     },
