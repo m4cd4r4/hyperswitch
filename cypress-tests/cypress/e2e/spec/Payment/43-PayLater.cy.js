@@ -31,6 +31,14 @@ describe("PayLater tests", () => {
         ) {
           skip = true;
           return;
+
+        if (
+          shouldIncludeConnector(
+            globalState.get("connectorId"),
+            CONNECTOR_LISTS.INCLUDE.PAY_LATER
+          )
+        ) {
+          skip = true;
         }
       })
       .then(() => {
