@@ -810,32 +810,16 @@ Cypress.Commands.add(
     profilePrefix = "profile",
     use_billing_as_payment_method_billing = undefined
   ) => {
-    if (typeof is_connector_agnostic_mit_enabled !== "undefined") {
-      updateBusinessProfileBody.is_connector_agnostic_mit_enabled =
-        is_connector_agnostic_mit_enabled;
-    }
-    if (typeof collect_shipping_details_from_wallet_connector !== "undefined") {
-      updateBusinessProfileBody.collect_shipping_details_from_wallet_connector =
-        collect_shipping_details_from_wallet_connector;
-    }
-    if (typeof collect_billing_details_from_wallet_connector !== "undefined") {
-      updateBusinessProfileBody.collect_billing_details_from_wallet_connector =
-        collect_billing_details_from_wallet_connector;
-    }
-    if (
-      typeof always_collect_billing_details_from_wallet_connector !==
-      "undefined"
-    ) {
-      updateBusinessProfileBody.always_collect_billing_details_from_wallet_connector =
-        always_collect_billing_details_from_wallet_connector;
-    }
-    if (
-      typeof always_collect_shipping_details_from_wallet_connector !==
-      "undefined"
-    ) {
-      updateBusinessProfileBody.always_collect_shipping_details_from_wallet_connector =
-        always_collect_shipping_details_from_wallet_connector;
-    }
+    updateBusinessProfileBody.is_connector_agnostic_mit_enabled =
+      is_connector_agnostic_mit_enabled;
+    updateBusinessProfileBody.collect_shipping_details_from_wallet_connector =
+      collect_shipping_details_from_wallet_connector;
+    updateBusinessProfileBody.collect_billing_details_from_wallet_connector =
+      collect_billing_details_from_wallet_connector;
+    updateBusinessProfileBody.always_collect_billing_details_from_wallet_connector =
+      always_collect_billing_details_from_wallet_connector;
+    updateBusinessProfileBody.always_collect_shipping_details_from_wallet_connector =
+      always_collect_shipping_details_from_wallet_connector;
     if (typeof use_billing_as_payment_method_billing !== "undefined") {
       updateBusinessProfileBody.use_billing_as_payment_method_billing =
         use_billing_as_payment_method_billing;

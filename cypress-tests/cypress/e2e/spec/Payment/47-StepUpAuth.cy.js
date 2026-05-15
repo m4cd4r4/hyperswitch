@@ -87,11 +87,11 @@ describe("Step-Up Auth payment flow test", () => {
         };
         cy.UpdateBusinessProfileTest(
           bpUpdateAuthConnector,
-          undefined,
-          undefined,
-          undefined,
-          undefined,
-          undefined,
+          false,
+          false,
+          false,
+          false,
+          false,
           globalState
         );
       });
@@ -260,11 +260,11 @@ describe("Step-Up Auth payment flow test", () => {
         };
         cy.UpdateBusinessProfileTest(
           bpUpdateMerchantCodes,
-          undefined,
-          undefined,
-          undefined,
-          undefined,
-          undefined,
+          false,
+          false,
+          false,
+          false,
+          false,
           globalState
         );
       }
