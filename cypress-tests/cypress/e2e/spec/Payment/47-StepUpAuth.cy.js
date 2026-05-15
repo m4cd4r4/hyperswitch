@@ -85,8 +85,13 @@ describe("Step-Up Auth payment flow test", () => {
             three_ds_requestor_url: "https://example.com",
           },
         };
-        cy.updateBusinessProfileAuthConnectorTest(
+        cy.UpdateBusinessProfileTest(
           bpUpdateAuthConnector,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
           globalState
         );
       });
@@ -253,8 +258,13 @@ describe("Step-Up Auth payment flow test", () => {
           merchant_country_code: "840",
           merchant_category_code: "5411",
         };
-        cy.updateBusinessProfileMerchantCodesTest(
+        cy.UpdateBusinessProfileTest(
           bpUpdateMerchantCodes,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
+          undefined,
           globalState
         );
       }

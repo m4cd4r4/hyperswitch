@@ -810,17 +810,30 @@ Cypress.Commands.add(
     profilePrefix = "profile",
     use_billing_as_payment_method_billing = undefined
   ) => {
-    updateBusinessProfileBody.is_connector_agnostic_mit_enabled =
-      is_connector_agnostic_mit_enabled;
-    updateBusinessProfileBody.collect_shipping_details_from_wallet_connector =
-      collect_shipping_details_from_wallet_connector;
-    updateBusinessProfileBody.collect_billing_details_from_wallet_connector =
-      collect_billing_details_from_wallet_connector;
-    updateBusinessProfileBody.always_collect_billing_details_from_wallet_connector =
-      always_collect_billing_details_from_wallet_connector;
-    updateBusinessProfileBody.always_collect_shipping_details_from_wallet_connector =
-      always_collect_shipping_details_from_wallet_connector;
-
+    if (typeof is_connector_agnostic_mit_enabled !== "undefined") {
+      updateBusinessProfileBody.is_connector_agnostic_mit_enabled =
+        is_connector_agnostic_mit_enabled;
+    }
+    if (typeof collect_shipping_details_from_wallet_connector !== "undefined") {
+      updateBusinessProfileBody.collect_shipping_details_from_wallet_connector =
+        collect_shipping_details_from_wallet_connector;
+    }
+    if (typeof collect_billing_details_from_wallet_connector !== "undefined") {
+      updateBusinessProfileBody.collect_billing_details_from_wallet_connector =
+        collect_billing_details_from_wallet_connector;
+    }
+    if (
+      typeof always_collect_billing_details_from_wallet_connector !== "undefined"
+    ) {
+      updateBusinessProfileBody.always_collect_billing_details_from_wallet_connector =
+        always_collect_billing_details_from_wallet_connector;
+    }
+    if (
+      typeof always_collect_shipping_details_from_wallet_connector !== "undefined"
+    ) {
+      updateBusinessProfileBody.always_collect_shipping_details_from_wallet_connector =
+        always_collect_shipping_details_from_wallet_connector;
+    }
     if (typeof use_billing_as_payment_method_billing !== "undefined") {
       updateBusinessProfileBody.use_billing_as_payment_method_billing =
         use_billing_as_payment_method_billing;
@@ -864,6 +877,30 @@ Cypress.Commands.add(
           globalState.set(
             "useBillingAsPaymentMethodBilling",
             response.body.use_billing_as_payment_method_billing
+          );
+          if (response.body.authentication_connector_details) {
+            expect(
+              response.body.authentication_connector_details
+            ).to.have.property("authentication_connectors");
+            globalState.set(
+              "authConnectors",
+              response.body.authentication_connector_details
+                .authentication_connectors
+            );
+          }
+          if (updateBusinessProfileBody.merchant_country_code) {
+            expect(response.body.merchant_country_code).to.equal(
+              updateBusinessProfileBody.merchant_country_code
+            );
+          }
+          if (updateBusinessProfileBody.merchant_category_code) {
+            expect(response.body.merchant_category_code).to.equal(
+              updateBusinessProfileBody.merchant_category_code
+            );
+          }
+        } else {
+          throw new Error(
+            `Business Profile Update Failed: ${response.body.error?.message || response.status}`
           );
         }
       });
@@ -1467,51 +1504,6 @@ Cypress.Commands.add(
         });
       }
     );
-  }
-);
-
-Cypress.Commands.add(
-  "updateBusinessProfileAuthConnectorTest",
-  (updateBusinessProfileBody, globalState, profilePrefix = "profile") => {
-    const apiKey = globalState.get("apiKey");
-    const merchantId = globalState.get("merchantId");
-    const profileId = globalState.get(`${profilePrefix}Id`);
-
-    cy.request({
-      method: "POST",
-      url: `${globalState.get("baseUrl")}/account/${merchantId}/business_profile/${profileId}`,
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        "api-key": apiKey,
-      },
-      body: updateBusinessProfileBody,
-      failOnStatusCode: false,
-    }).then((response) => {
-      logRequestId(response.headers["x-request-id"]);
-
-      cy.wrap(response).then(() => {
-        if (response.status === 200) {
-          expect(response.body).to.have.property(
-            "authentication_connector_details"
-          );
-          if (response.body.authentication_connector_details) {
-            expect(
-              response.body.authentication_connector_details
-            ).to.have.property("authentication_connectors");
-            globalState.set(
-              "authConnectors",
-              response.body.authentication_connector_details
-                .authentication_connectors
-            );
-          }
-        } else {
-          throw new Error(
-            `Business Profile Auth Connector Update Failed ${response.body.error.message}`
-          );
-        }
-      });
-    });
   }
 );
 
@@ -8281,45 +8273,3 @@ Cypress.Commands.add("updateCardIssuer", (id, body, globalState) => {
     });
   });
 });
-
-Cypress.Commands.add(
-  "updateBusinessProfileMerchantCodesTest",
-  (updateBusinessProfileBody, globalState) => {
-    const apiKey = globalState.get("apiKey");
-    const merchantId = globalState.get("merchantId");
-    const profileId = globalState.get("profileId");
-
-    cy.request({
-      method: "POST",
-      url: `${globalState.get("baseUrl")}/account/${merchantId}/business_profile/${profileId}`,
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        "api-key": apiKey,
-      },
-      body: updateBusinessProfileBody,
-      failOnStatusCode: false,
-    }).then((response) => {
-      logRequestId(response.headers["x-request-id"]);
-
-      cy.wrap(response).then(() => {
-        if (response.status === 200) {
-          if (updateBusinessProfileBody.merchant_country_code) {
-            expect(response.body.merchant_country_code).to.equal(
-              updateBusinessProfileBody.merchant_country_code
-            );
-          }
-          if (updateBusinessProfileBody.merchant_category_code) {
-            expect(response.body.merchant_category_code).to.equal(
-              updateBusinessProfileBody.merchant_category_code
-            );
-          }
-        } else {
-          throw new Error(
-            `Business Profile Merchant Codes Update Failed: ${response.body.error?.message || response.status}`
-          );
-        }
-      });
-    });
-  }
-);
