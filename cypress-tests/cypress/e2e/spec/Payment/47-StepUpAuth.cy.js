@@ -79,8 +79,14 @@ describe("Step-Up Auth payment flow test", () => {
       });
 
       it("update business profile with auth connector", () => {
+        const bpUpdateAuthConnector = {
+          authentication_connector_details: {
+            authentication_connectors: ["netcetera"],
+            three_ds_requestor_url: "https://example.com",
+          },
+        };
         cy.updateBusinessProfileAuthConnectorTest(
-          fixtures.businessProfile.bpUpdateAuthConnector,
+          bpUpdateAuthConnector,
           globalState
         );
       });
@@ -243,8 +249,12 @@ describe("Step-Up Auth payment flow test", () => {
       }
 
       if (shouldContinue) {
+        const bpUpdateMerchantCodes = {
+          merchant_country_code: "840",
+          merchant_category_code: "5411",
+        };
         cy.updateBusinessProfileMerchantCodesTest(
-          fixtures.businessProfile.bpUpdateMerchantCodes,
+          bpUpdateMerchantCodes,
           globalState
         );
       }
